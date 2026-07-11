@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kalender Pendidikan SMAN 4 Medan 2026/2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Source+Sans+3:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy-950:#0c1626;
+    --navy-900:#101f34;
+    --navy-800:#16283f;
+    --navy-700:#1f3350;
+    --navy-600:#2c4568;
+    --paper:#ece6d6;
+    --paper-dim:#c9c2ac;
+    --gold:#cfa22e;
+    --gold-soft:#e6c765;
+    --maroon:#a63d46;
+    --teal:#3f8f7c;
+    --amber:#c9a227;
+    --purple:#8067ad;
+    --orange:#c67a3d;
+    --steel:#4d7ea8;
+    --line: rgba(236,230,214,0.14);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(ellipse at top left, #14273e 0%, var(--navy-950) 55%),
+      var(--navy-950);
+    color:var(--paper);
+    font-family:'Source Sans 3', sans-serif;
+    min-height:100vh;
+    padding:28px 20px 60px;
+  }
+  .wrap{max-width:1180px;margin:0 auto;}
+
+  /* HEADER */
+  header.top{
+    display:flex;
+    align-items:flex-end;
+    justify-content:space-between;
+    gap:24px;
+    border-bottom:1px solid var(--line);
+    padding-bottom:22px;
+    margin-bottom:22px;
+    flex-wrap:wrap;
+  }
+  .crest{
+    display:flex;
+    align-items:center;
+    gap:16px;
+  }
+  .crest-mark{
+    width:54px;height:54px;
+    border-radius:50%;
+    border:2px solid var(--gold);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Fraunces',serif;
+    font-weight:700;
+    font-size:20px;
+    color:var(--gold-soft);
+    flex-shrink:0;
+    background:radial-gradient(circle, rgba(207,162,46,0.12), transparent 70%);
+  }
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--gold-soft);
+    margin:0 0 4px;
+  }
+  h1{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:clamp(22px,3.2vw,34px);
+    margin:0;
+    line-height:1.15;
+    color:var(--paper);
+  }
+  .subtitle{
+    color:var(--paper-dim);
+    font-size:14px;
+    margin-top:6px;
+  }
+  .kepsek{
+    text-align:right;
+    font-size:12.5px;
+    color:var(--paper-dim);
+    line-height:1.5;
+    font-family:'JetBrains Mono', monospace;
+  }
+  .kepsek b{color:var(--paper);font-family:'Source Sans 3',sans-serif;font-weight:600;}
+
+  /* LEGEND */
+  .legend{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-bottom:22px;
+  }
+  .legend-chip{
+    display:flex;align-items:center;gap:7px;
+    font-size:12px;
+    padding:6px 12px 6px 8px;
+    border-radius:20px;
+    background:var(--navy-800);
+    border:1px solid var(--line);
+    color:var(--paper-dim);
+    cursor:pointer;
+    transition:all .15s ease;
+    user-select:none;
+  }
+  .legend-chip:hover{border-color:var(--gold);color:var(--paper);}
+  .legend-chip.off{opacity:0.35;}
+  .dot{width:9px;height:9px;border-radius:50%;flex-shrink:0;}
+
+  /* MONTH NAV */
+  .monthbar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    background:var(--navy-800);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:14px 18px;
+    margin-bottom:18px;
+  }
+  .monthbar .navbtn{
+    background:var(--navy-700);
+    border:1px solid var(--line);
+    color:var(--paper);
+    width:38px;height:38px;
+    border-radius:10px;
+    font-size:16px;
+    cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+    transition:background .15s ease, border-color .15s;
+  }
+  .monthbar .navbtn:hover{background:var(--navy-600);border-color:var(--gold);}
+  .monthbar .navbtn:disabled{opacity:0.3;cursor:not-allowed;}
+  .monthlabel{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:22px;
+    text-align:center;
+    color:var(--gold-soft);
+  }
+  .monthlabel span{display:block;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;color:var(--paper-dim);font-weight:400;margin-top:2px;}
+  .jumpwrap{display:flex;gap:6px;}
+  .jumpwrap select{
+    background:var(--navy-700);
+    border:1px solid var(--line);
+    color:var(--paper);
+    border-radius:8px;
+    padding:6px 8px;
+    font-size:12.5px;
+    font-family:'Source Sans 3',sans-serif;
+  }
+
+  /* CALENDAR GRID */
+  .cal-shell{
+    background:var(--navy-800);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:18px;
+    margin-bottom:26px;
+  }
+  .dow-row{
+    display:grid;
+    grid-template-columns:repeat(7,1fr);
+    gap:6px;
+    margin-bottom:6px;
+  }
+  .dow{
+    text-align:center;
+    font-family:'JetBrains Mono',monospace;
+    font-size:10.5px;
+    letter-spacing:.1em;
+    color:var(--paper-dim);
+    padding-bottom:6px;
+    text-transform:uppercase;
+  }
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(7,1fr);
+    gap:6px;
+  }
+  .cell{
+    position:relative;
+    aspect-ratio:1/0.95;
+    border-radius:10px;
+    background:var(--navy-900);
+    border:1px solid transparent;
+    padding:6px 6px 5px;
+    cursor:default;
+    display:flex;
+    flex-direction:column;
+    transition:border-color .12s ease, background .12s ease;
+  }
+  .cell.empty{background:transparent;}
+  .cell.has-event{cursor:pointer;}
+  .cell.has-event:hover{border-color:var(--gold);background:var(--navy-700);}
+  .cell.today{border-color:var(--gold-soft);box-shadow:0 0 0 1px var(--gold-soft) inset;}
+  .cell .num{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;
+    color:var(--paper-dim);
+  }
+  .cell.has-event .num{color:var(--paper);font-weight:600;}
+  .cell .dots{
+    margin-top:auto;
+    display:flex;
+    flex-wrap:wrap;
+    gap:3px;
+  }
+  .cell .dots .dot{width:6px;height:6px;}
+  .icon-badge{
+    width:17px;height:17px;
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-size:10px;
+    line-height:1;
+    flex-shrink:0;
+  }
+  @media (max-width:520px){
+    .icon-badge{width:15px;height:15px;font-size:9px;}
+  }
+  .cell.selected{background:var(--navy-600);border-color:var(--gold);}
+
+  /* Detail panel */
+  .panel{
+    background:var(--navy-800);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:22px 24px;
+    min-height:120px;
+  }
+  .panel-title{
+    font-family:'Fraunces',serif;
+    font-size:19px;
+    font-weight:600;
+    color:var(--gold-soft);
+    margin:0 0 4px;
+  }
+  .panel-sub{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;
+    color:var(--paper-dim);
+    letter-spacing:.08em;
+    margin-bottom:16px;
+  }
+  .empty-state{
+    color:var(--paper-dim);
+    font-size:13.5px;
+    padding:20px 4px;
+    text-align:center;
+    font-style:italic;
+  }
+  .event-card{
+    border-left:3px solid var(--steel);
+    background:var(--navy-900);
+    border-radius:0 10px 10px 0;
+    padding:12px 16px;
+    margin-bottom:12px;
+  }
+  .event-card:last-child{margin-bottom:0;}
+  .event-cat{
+    font-family:'JetBrains Mono',monospace;
+    font-size:10px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    opacity:0.85;
+    margin-bottom:6px;
+    display:inline-block;
+  }
+  .event-title{
+    font-size:15px;
+    font-weight:600;
+    color:var(--paper);
+    margin-bottom:6px;
+    line-height:1.4;
+  }
+  .event-range{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;
+    color:var(--paper-dim);
+    margin-bottom:6px;
+  }
+  .event-note{
+    font-size:12.5px;
+    color:var(--paper-dim);
+    line-height:1.5;
+    border-top:1px dashed var(--line);
+    padding-top:8px;
+    margin-top:4px;
+  }
+  .tentative{
+    display:inline-block;
+    margin-left:8px;
+    font-size:10px;
+    color:var(--orange);
+    border:1px solid var(--orange);
+    border-radius:20px;
+    padding:1px 7px;
+    font-family:'JetBrains Mono',monospace;
+  }
+
+  .layout{
+    display:grid;
+    grid-template-columns:1.55fr 1fr;
+    gap:20px;
+    align-items:start;
+  }
+  @media (max-width:860px){
+    .layout{grid-template-columns:1fr;}
+    .kepsek{text-align:left;}
+    header.top{flex-direction:column;align-items:flex-start;}
+  }
+
+  footer{
+    text-align:center;
+    color:var(--paper-dim);
+    font-size:11.5px;
+    margin-top:30px;
+    font-family:'JetBrains Mono',monospace;
+    letter-spacing:.04em;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="crest">
+      <div class="crest-mark">S4</div>
+      <div>
+        <p class="eyebrow">Tahun Pelajaran 2026 / 2027</p>
+        <h1>Kalender Pendidikan<br>SMAN 4 Medan</h1>
+        <p class="subtitle">Ketuk tanggal bertitik untuk melihat agenda &amp; keterangan lengkap</p>
+      </div>
+    </div>
+    <div class="kepsek">
+      Medan, 06 Juli 2026<br>
+      Kepala SMAN 4 Medan,<br>
+      <b>Rita Hartati, S.S., M.S.</b><br>
+      NIP. 19800308 201101 2 006
+    </div>
+  </header>
+
+  <div class="legend" id="legend"></div>
+
+  <div class="monthbar">
+    <button class="navbtn" id="prevBtn">&#8592;</button>
+    <div class="monthlabel" id="monthLabel">—<span id="monthSpan"></span></div>
+    <div class="jumpwrap">
+      <select id="jumpSelect"></select>
+      <button class="navbtn" id="nextBtn">&#8594;</button>
+    </div>
+  </div>
+
+  <div class="layout">
+    <div class="cal-shell">
+      <div class="dow-row">
+        <div class="dow">Min</div><div class="dow">Sen</div><div class="dow">Sel</div>
+        <div class="dow">Rab</div><div class="dow">Kam</div><div class="dow">Jum</div><div class="dow">Sab</div>
+      </div>
+      <div class="grid" id="grid"></div>
+    </div>
+
+    <div class="panel" id="panel">
+      <p class="panel-title">Agenda</p>
+      <p class="panel-sub">PILIH TANGGAL PADA KALENDER</p>
+      <div class="empty-state">Belum ada tanggal dipilih. Klik salah satu tanggal yang bertitik warna untuk menampilkan detail kegiatan pada hari tersebut.</div>
+    </div>
+  </div>
+
+  <footer>* Tanggal bertanda bintang bersifat proyeksi/tentatif — libur keagamaan 2027 menunggu SKB 3 Menteri; jadwal OSN‑S/OSN‑K &amp; O2SN Kota Medan 2027 menunggu surat resmi Puspresnas.</footer>
+</div>
+
+<script>
+const CATS = {
+  "libur":   {label:"Libur Nasional / Keagamaan", color:"#a63d46", icon:"\u{1F38A}"},
+  "asesmen": {label:"Asesmen / Akademik",          color:"#4d7ea8", icon:"\u{1F4DD}"},
+  "guru":    {label:"Kegiatan Guru",               color:"#3f8f7c", icon:"\u{1F34E}"},
+  "sekolah": {label:"Kegiatan Sekolah Lainnya",    color:"#c9a227", icon:"\u{1F3EB}"},
+  "lomba":   {label:"Ajang Talenta / Lomba",       color:"#8067ad", icon:"\u{1F3C6}"},
+  "daftar":  {label:"Pendaftaran & Seleksi Sekolah",color:"#c67a3d", icon:"\u{1F4CB}"}
+};
+
+// start / end are ISO date strings (inclusive)
+const EVENTS = [
+ {no:1, start:"2026-07-06", end:"2026-07-10", title:"[GURU] Bimtek Awal Tahun Pelajaran: Bedah Rapor Pendidikan, Penyusunan Perangkat Ajar & Kokurikuler", cat:"guru"},
+ {no:2, start:"2026-07-13", end:"2026-07-13", title:"Hari Pertama Masuk Sekolah & Awal Semester Ganjil", cat:"sekolah"},
+ {no:3, start:"2026-07-13", end:"2026-07-17", title:"Masa Pengenalan Lingkungan Sekolah (MPLS) Kelas X", cat:"sekolah", note:"SE Kepala BKPDM."},
+ {no:4, start:"2026-07-20", end:"2026-08-17", title:"[GURU] Survei Lingkungan Belajar (Sulingjar) — wajib diisi Kepala Sekolah & seluruh Guru (daring, fleksibel ±2 minggu)", cat:"guru", note:"SE Penyelenggaraan TKA & AN Tahun 2026 (1 Juli 2026) — jadwal Sulingjar 20 Jul–17 Agu 2026."},
+ {no:5, start:"2026-07-27", end:"2026-09-27", title:"Pendaftaran Peserta TKA Gelombang 1 — Kelas XII", cat:"asesmen", note:"Kemendikdasmen (terbit 1 Jul 2026) — jadwal resmi TKA SMA Gelombang 1."},
+ {no:6, start:"2026-08-10", end:"2026-08-14", title:"Asesmen Nasional Berbasis Komputer (ANBK) — Intervensi Rapor Pendidikan", cat:"asesmen"},
+ {no:7, start:"2026-08-17", end:"2026-08-17", title:"Hari Proklamasi Kemerdekaan RI ke-81", cat:"libur"},
+ {no:8, start:"2026-08-17", end:"2026-08-22", title:"Pelaksanaan O2SN Tingkat Nasional 2026 — Kontingen SMAN 4 Medan (Juara Provinsi, lolos ke Nasional)", cat:"lomba", note:"Jadwal resmi Puspresnas O2SN SMA 2026 (portal ajang talenta Kemendikdasmen); tanggal Kota Medan 2027 perkiraan mengikuti pola tahun sebelumnya."},
+ {no:9, start:"2026-08-25", end:"2026-08-25", title:"Maulid Nabi Muhammad SAW", cat:"libur"},
+ {no:10, start:"2026-09-14", end:"2026-09-18", title:"Asesmen Tengah Semester (ATS) Ganjil — Kelas X, XI, XII", cat:"asesmen"},
+ {no:11, start:"2026-09-21", end:"2026-09-25", title:"Analisis Hasil ATS & Program Remedial/Pengayaan", cat:"asesmen"},
+ {no:12, start:"2026-09-21", end:"2026-09-25", title:"[GURU] Bimtek Penguatan Kompetensi Literasi & Numerasi", cat:"guru", note:"SE Penyelenggaraan TKA & AN Tahun 2026."},
+ {no:13, start:"2026-09-21", end:"2026-09-27", title:"Simulasi TKA Gelombang 1 — Kelas XII", cat:"asesmen", note:"Kemendikdasmen (terbit 1 Jul 2026) — jadwal resmi TKA SMA Gelombang 1."},
+ {no:14, start:"2026-09-28", end:"2026-10-02", title:"Supervisi Akademik / Observasi Kelas Guru oleh Kepala Sekolah — Penilaian e-Kinerja Semester Ganjil", cat:"guru", note:"Kepmendikdasmen No. 271/O/2025 ttg Pengelolaan Kinerja Guru — siklus disederhanakan 1x/tahun (Perencanaan Jan, Pelaksanaan/Observasi Feb–Nov, Penilaian Des); observasi kelas minimal 1x/semester oleh Kepala Sekolah."},
+ {no:15, start:"2026-09-30", end:"2026-09-30", title:"Pemilihan Ketua OSIS (PEMILOS) Periode 2026/2027", cat:"sekolah", note:"Diagendakan sekolah — tanggal dapat disesuaikan Waka Kesiswaan."},
+ {no:16, start:"2026-10-01", end:"2026-10-31", title:"Pelaksanaan Pembelajaran Kokurikuler Tema 1 (Kelas X) & Kokurikuler Kelas XI", cat:"sekolah", note:"Sistem Blok (11 x 20 minggu)."},
+ {no:17, start:"2026-10-05", end:"2026-10-11", title:"Gladi Bersih TKA Gelombang 1 — Kelas XII", cat:"asesmen", note:"SE Penyelenggaraan TKA & AN Tahun 2026."},
+ {no:19, start:"2026-10-26", end:"2026-10-29", title:"Pelaksanaan TKA (Tes Kemampuan Akademik) Gelombang 1 — Kelas XII", cat:"asesmen", note:"SE Penyelenggaraan TKA & AN Tahun 2026."},
+ {no:20, start:"2026-10-26", end:"2026-10-30", title:"Pekan Bulan Bahasa SMAN 4 Medan (Penguatan Literasi Rapor Pendidikan)", cat:"sekolah"},
+ {no:21, start:"2026-11-02", end:"2026-11-04", title:"Panen Karya Kelas X", cat:"sekolah", note:"Jadwal dapat disesuaikan."},
+ {no:22, start:"2026-11-09", end:"2026-11-13", title:"Kick-off Fokus Pembimbingan SNBP Kelas XII: Sosialisasi SNBP 2027 & Analisis Nilai Rapor Semester 1–5", cat:"sekolah"},
+ {no:23, start:"2026-11-30", end:"2026-12-10", title:"Asesmen Akhir Semester (AAS) Ganjil", cat:"asesmen"},
+ {no:24, start:"2026-12-01", end:"2026-12-15", title:"Penilaian & Penetapan Predikat Kinerja Guru (e-Kinerja) Tahun 2026", cat:"guru", note:"Kepmendikdasmen No. 271/O/2025 ttg Pengelolaan Kinerja Guru."},
+ {no:25, start:"2026-12-11", end:"2026-12-18", title:"Class Meeting, Pengolahan Nilai & Rapat Pleno Evaluasi Guru", cat:"asesmen"},
+ {no:26, start:"2026-12-18", end:"2026-12-18", title:"Pembagian Rapor Semester Ganjil", cat:"asesmen"},
+ {no:27, start:"2026-12-23", end:"2026-12-23", title:"Pengumuman Hasil TKA Gelombang 1", cat:"asesmen", note:"SE Penyelenggaraan TKA & AN Tahun 2026."},
+ {no:28, start:"2026-12-24", end:"2026-12-24", title:"Cuti Bersama Hari Raya Natal", cat:"libur"},
+ {no:29, start:"2026-12-25", end:"2026-12-25", title:"Hari Raya Natal", cat:"libur"},
+ {no:30, start:"2027-01-01", end:"2027-01-01", title:"Tahun Baru Masehi 2027", cat:"libur"},
+ {no:31, start:"2027-01-04", end:"2027-01-15", title:"Intensif SNBP Kelas XII: Pembuatan Akun SNPMB & Finalisasi Pemeringkatan Siswa Eligible", cat:"asesmen"},
+ {no:32, start:"2027-01-04", end:"2027-01-15", title:"Perencanaan Kinerja Guru (SKP) Tahun 2027 — Ruang GTK/e-Kinerja", cat:"guru", note:"Kepmendikdasmen No. 271/O/2025."},
+ {no:33, start:"2027-01-05", end:"2027-01-05", title:"Isra Mi'raj Nabi Muhammad SAW", cat:"libur", tentative:true},
+ {no:34, start:"2027-01-15", end:"2027-02-28", title:"Persiapan & Seleksi OSN Tingkat Sekolah (OSN-S) TA 2026/2027", cat:"lomba", tentative:true, note:"Jadwal resmi Puspresnas OSN SMA 2026 (portal ajang talenta Kemendikdasmen); tanggal 2027 masih perkiraan mengikuti pola tahun sebelumnya."},
+ {no:35, start:"2027-01-18", end:"2027-01-22", title:"Sosialisasi Mekanisme Pemilihan Mata Pelajaran Pilihan Kelas X (menjelang Kelas XI)", cat:"sekolah", note:"Diagendakan sekolah — mekanisme Kurikulum Merdeka menjelang naik ke Kelas XI; tanggal dapat disesuaikan Waka Kurikulum/BK."},
+ {no:36, start:"2027-01-20", end:"2027-01-22", title:"Sosialisasi dan Pendaftaran Peserta FLS3N Tingkat Sekolah", cat:"daftar"},
+ {no:37, start:"2027-02-01", end:"2027-02-12", title:"Puncak Agenda SNBP: Pendampingan Pendaftaran Resmi Jalur SNBP 2027 & Validasi Pilihan Prodi", cat:"asesmen"},
+ {no:38, start:"2027-02-06", end:"2027-02-06", title:"Tahun Baru Imlek 2578 Kongzili", cat:"libur", tentative:true},
+ {no:39, start:"2027-02-15", end:"2027-03-22", title:"Pendampingan Pemilihan Mata Pelajaran Pilihan Kelas X oleh Wali Kelas/BK", cat:"sekolah", note:"Diagendakan sekolah."},
+ {no:40, start:"2027-02-17", end:"2027-02-19", title:"Pesantren Kilat Ramadhan 1448 H — Peserta Didik Kelas X (Muslim)", cat:"sekolah", tentative:true, note:"Dilaksanakan serentak 3 hari (Rabu–Jumat) menjelang Idul Fitri; tanggal mengikuti estimasi awal Ramadhan 1448 H, akan disesuaikan setelah penetapan resmi Kemenag."},
+ {no:41, start:"2027-02-17", end:"2027-02-19", title:"Pendalaman Alkitab (PA) Ramadhan — Peserta Didik Kelas X (Kristen)", cat:"sekolah", tentative:true, note:"Dilaksanakan serentak 3 hari (Rabu–Jumat) menjelang Idul Fitri; tanggal menyesuaikan estimasi awal Ramadhan 1448 H."},
+ {no:42, start:"2027-02-22", end:"2027-02-26", title:"Supervisi Akademik / Observasi Kelas Guru oleh Kepala Sekolah — Penilaian e-Kinerja Semester Genap", cat:"guru", note:"Kepmendikdasmen No. 271/O/2025."},
+ {no:43, start:"2027-03-01", end:"2027-03-05", title:"Asesmen Tengah Semester (ATS) Genap — Kelas X, XI & XII", cat:"asesmen"},
+ {no:44, start:"2027-03-08", end:"2027-03-19", title:"Kick-off Fokus Intensif UTBK-SNBT: Bimbingan Belajar Terstruktur/Daring Penalaran & Literasi", cat:"sekolah"},
+ {no:45, start:"2027-03-09", end:"2027-03-09", title:"Hari Suci Nyepi (Tahun Baru Saka)", cat:"libur", tentative:true},
+ {no:46, start:"2027-03-10", end:"2027-03-11", title:"Hari Raya Idul Fitri 1448 H", cat:"libur", tentative:true},
+ {no:47, start:"2027-03-26", end:"2027-03-26", title:"Wafat Isa Al Masih (Jumat Agung)", cat:"libur", tentative:true},
+ {no:48, start:"2027-04-01", end:"2027-05-31", title:"Persiapan & Seleksi O2SN Tingkat Kota Medan TA 2026/2027", cat:"lomba", tentative:true, note:"Jadwal resmi Puspresnas O2SN SMA 2026; tanggal Kota Medan 2027 perkiraan mengikuti pola tahun sebelumnya."},
+ {no:49, start:"2027-04-01", end:"2027-05-31", title:"Persiapan & Seleksi FLS3N Tingkat Kota Medan TA 2026/2027", cat:"lomba", tentative:true, note:"Jadwal resmi Puspresnas FLS3N SMA 2026; tanggal Kota Medan 2027 perkiraan mengikuti pola tahun sebelumnya."},
+ {no:50, start:"2027-04-01", end:"2027-05-15", title:"Peserta Didik Kelas X Memilih Mata Pelajaran Pilihan & Pemetaan Hasil Pilihan", cat:"sekolah", note:"Berdasarkan kondisi dan kemampuan satuan pendidikan."},
+ {no:51, start:"2027-04-05", end:"2027-04-09", title:"Pendampingan Registrasi Ulang Kelulusan SNBP & Pendaftaran UTBK-SNBT bagi yang Belum Lolos", cat:"sekolah"},
+ {no:52, start:"2027-04-12", end:"2027-04-16", title:"Ujian Sekolah (US) Kelas XII", cat:"asesmen"},
+ {no:53, start:"2027-04-19", end:"2027-04-23", title:"Sosialisasi Sistem Penerimaan Murid Baru (SPMB) TA 2027/2028", cat:"sekolah", note:"Mengacu pola SPMB Provinsi Sumatera Utara (sosialisasi & pelaksanaan Mei–Juni); jadwal resmi menunggu Juknis SPMB Disdik Provinsi Sumut TA 2027/2028."},
+ {no:54, start:"2027-04-19", end:"2027-04-23", title:"Simulasi Final / Try Out Akbar UTBK-SNBT Intensif", cat:"asesmen"},
+ {no:55, start:"2027-04-26", end:"2027-04-30", title:"Asesmen Akhir Semester (AAS) Genap Kelas XII (Pengolahan Nilai Akhir & Persiapan Ijazah)", cat:"asesmen"},
+ {no:56, start:"2027-05-01", end:"2027-05-01", title:"Hari Buruh Internasional", cat:"libur"},
+ {no:57, start:"2027-05-03", end:"2027-05-03", title:"Rapat Pleno Kelulusan & Pengumuman Kelulusan Kelas XII TA 2026/2027", cat:"asesmen"},
+ {no:58, start:"2027-05-06", end:"2027-05-06", title:"Kenaikan Isa Al Masih", cat:"libur", tentative:true},
+ {no:59, start:"2027-05-10", end:"2027-05-21", title:"Sistem Penerimaan Murid Baru (SPMB) TA 2027/2028 — Tahap 1", cat:"sekolah", note:"Mengacu pola SPMB Provinsi Sumatera Utara; jadwal resmi menunggu Juknis SPMB Disdik Provinsi Sumut."},
+ {no:60, start:"2027-05-15", end:"2027-05-15", title:"Pelaksanaan UTBK-SNBT Resmi 2027 (Gelombang I & II)", cat:"asesmen", note:"Perkiraan pertengahan Mei."},
+ {no:61, start:"2027-05-17", end:"2027-05-17", title:"Hari Raya Idul Adha 1448 H", cat:"libur", tentative:true},
+ {no:62, start:"2027-05-20", end:"2027-05-20", title:"Hari Raya Waisak", cat:"libur", tentative:true},
+ {no:63, start:"2027-05-24", end:"2027-06-05", title:"Sistem Penerimaan Murid Baru (SPMB) TA 2027/2028 — Tahap 2", cat:"sekolah", note:"Mengacu pola SPMB Provinsi Sumatera Utara; jadwal resmi menunggu Juknis SPMB Disdik Provinsi Sumut."},
+ {no:64, start:"2027-06-01", end:"2027-06-01", title:"Hari Lahir Pancasila", cat:"libur"},
+ {no:65, start:"2027-06-02", end:"2027-06-11", title:"Asesmen Akhir Semester (AAS) Genap / Kenaikan Kelas — Kelas X & XI", cat:"asesmen"},
+ {no:66, start:"2027-06-06", end:"2027-06-06", title:"Tahun Baru Islam 1449 H", cat:"libur", tentative:true},
+ {no:67, start:"2027-06-10", end:"2027-06-11", title:"Perkiraan Olimpiade Sains Nasional Tingkat Kotamadya Medan (OSN-K) 2027", cat:"lomba", tentative:true, note:"Jadwal resmi Puspresnas OSN SMA 2026; tanggal 2027 masih perkiraan."},
+ {no:68, start:"2027-06-14", end:"2027-06-14", title:"Pengumuman Hasil Pemilihan Mata Pelajaran Pilihan Kelas X", cat:"sekolah"},
+ {no:69, start:"2027-06-14", end:"2027-06-17", title:"Pengolahan Nilai Rapor Akhir & Gelar Karya Kokurikuler", cat:"asesmen"},
+ {no:70, start:"2027-06-14", end:"2027-06-17", title:"[GURU] Bimtek Penguatan Kompetensi (SKP & Refleksi)", cat:"guru"}
+];
+
+const MONTHS_ID = ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+// Build ordered list of {year, month(0-11)} from Jul 2026 to Jun 2027
+const MONTH_SEQ = [];
+for(let i=0;i<12;i++){
+  const m = (6+i)%12; // 6 = July index (0=Jan)
+  const y = 2026 + Math.floor((6+i)/12);
+  MONTH_SEQ.push({y,m});
+}
+
+let cursor = 0; // index into MONTH_SEQ
+let activeFilters = new Set(Object.keys(CATS));
+let selectedDate = null;
+
+function pad(n){return n.toString().padStart(2,"0");}
+function isoOf(y,m,d){return `${y}-${pad(m+1)}-${pad(d)}`;}
+function eventsOnDate(iso){
+  return EVENTS.filter(e => iso >= e.start && iso <= e.end && activeFilters.has(e.cat));
+}
+
+function renderLegend(){
+  const el = document.getElementById("legend");
+  el.innerHTML = "";
+  Object.entries(CATS).forEach(([key,c])=>{
+    const chip = document.createElement("div");
+    chip.className = "legend-chip" + (activeFilters.has(key)?"":" off");
+    chip.innerHTML = `<span class="icon-badge" style="background:${c.color}22;border:1px solid ${c.color}">${c.icon}</span>${c.label}`;
+    chip.onclick = ()=>{
+      if(activeFilters.has(key)) activeFilters.delete(key); else activeFilters.add(key);
+      renderLegend(); renderCalendar(); renderPanel();
+    };
+    el.appendChild(chip);
+  });
+}
+
+function renderJump(){
+  const sel = document.getElementById("jumpSelect");
+  sel.innerHTML = "";
+  MONTH_SEQ.forEach((mm,idx)=>{
+    const opt = document.createElement("option");
+    opt.value = idx;
+    opt.textContent = `${MONTHS_ID[mm.m]} ${mm.y}`;
+    if(idx===cursor) opt.selected = true;
+    sel.appendChild(opt);
+  });
+  sel.onchange = ()=>{ cursor = parseInt(sel.value); renderAll(); };
+}
+
+function renderCalendar(){
+  const {y,m} = MONTH_SEQ[cursor];
+  document.getElementById("monthLabel").innerHTML = `${MONTHS_ID[m]}<span>${y} &middot; TAHUN PELAJARAN 2026/2027</span>`;
+  document.getElementById("prevBtn").disabled = cursor===0;
+  document.getElementById("nextBtn").disabled = cursor===MONTH_SEQ.length-1;
+
+  const grid = document.getElementById("grid");
+  grid.innerHTML = "";
+  const firstDow = new Date(y,m,1).getDay();
+  const daysInMonth = new Date(y,m+1,0).getDate();
+  const todayIso = new Date().toISOString().slice(0,10);
+
+  for(let i=0;i<firstDow;i++){
+    const c = document.createElement("div");
+    c.className = "cell empty";
+    grid.appendChild(c);
+  }
+  for(let d=1; d<=daysInMonth; d++){
+    const iso = isoOf(y,m,d);
+    const evs = eventsOnDate(iso);
+    const cell = document.createElement("div");
+    cell.className = "cell" + (evs.length?" has-event":"") + (iso===todayIso?" today":"") + (iso===selectedDate?" selected":"");
+    const num = document.createElement("div");
+    num.className = "num";
+    num.textContent = d;
+    cell.appendChild(num);
+    if(evs.length){
+      const dots = document.createElement("div");
+      dots.className = "dots";
+      const seen = new Set();
+      evs.forEach(e=>{
+        if(seen.has(e.cat)) return;
+        seen.add(e.cat);
+        const c = CATS[e.cat];
+        const badge = document.createElement("span");
+        badge.className = "icon-badge";
+        badge.style.background = c.color + "33";
+        badge.style.border = "1px solid " + c.color;
+        badge.title = c.label;
+        badge.textContent = c.icon;
+        dots.appendChild(badge);
+      });
+      cell.appendChild(dots);
+      cell.onclick = ()=>{ selectedDate = iso; renderCalendar(); renderPanel(); };
+    }
+    grid.appendChild(cell);
+  }
+}
+
+function fmtIndo(iso){
+  const [y,m,d] = iso.split("-").map(Number);
+  return `${d} ${MONTHS_ID[m-1]} ${y}`;
+}
+
+function renderPanel(){
+  const panel = document.getElementById("panel");
+  if(!selectedDate){
+    panel.innerHTML = `<p class="panel-title">Agenda</p><p class="panel-sub">PILIH TANGGAL PADA KALENDER</p>
+      <div class="empty-state">Belum ada tanggal dipilih. Klik salah satu tanggal yang bertitik warna untuk menampilkan detail kegiatan pada hari tersebut.</div>`;
+    return;
+  }
+  const evs = eventsOnDate(selectedDate);
+  let html = `<p class="panel-title">${fmtIndo(selectedDate)}</p><p class="panel-sub">${evs.length} AGENDA PADA TANGGAL INI</p>`;
+  if(!evs.length){
+    html += `<div class="empty-state">Tidak ada agenda pada tanggal ini (atau tersembunyi oleh filter kategori).</div>`;
+  } else {
+    evs.forEach(e=>{
+      const c = CATS[e.cat];
+      const rangeTxt = e.start===e.end ? fmtIndo(e.start) : `${fmtIndo(e.start)} — ${fmtIndo(e.end)}`;
+      html += `
+        <div class="event-card" style="border-left-color:${c.color}">
+          <span class="event-cat" style="color:${c.color}">${c.icon} ${c.label}</span>${e.tentative?'<span class="tentative">Tentatif *</span>':''}
+          <div class="event-title">${e.title}</div>
+          <div class="event-range">${rangeTxt}</div>
+          ${e.note ? `<div class="event-note">${e.note}</div>` : ''}
+        </div>`;
+    });
+  }
+  panel.innerHTML = html;
+}
+
+function renderAll(){
+  renderJump();
+  renderCalendar();
+  renderPanel();
+}
+
+document.getElementById("prevBtn").onclick = ()=>{ if(cursor>0){cursor--; renderAll();} };
+document.getElementById("nextBtn").onclick = ()=>{ if(cursor<MONTH_SEQ.length-1){cursor++; renderAll();} };
+
+renderLegend();
+renderAll();
+</script>
+</body>
+</html>
